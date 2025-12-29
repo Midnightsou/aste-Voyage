@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Elegant Nigerian Restaurant - Burgundy & Gold Theme */
+
+@layer base {
+  :root {
+    /* Elegant cream background */
+    --background: 40 33% 96%;
+    --foreground: 0 15% 15%;
+
+    /* Card styling - warm cream */
+    --card: 40 40% 98%;
+    --card-foreground: 0 15% 15%;
+
+    --popover: 40 40% 98%;
+    --popover-foreground: 0 15% 15%;
+
+    /* Primary - Deep Burgundy/Wine */
+    --primary: 350 60% 28%;
+    --primary-foreground: 40 33% 96%;
+
+    /* Secondary - Warm Gold */
+    --secondary: 43 74% 49%;
+    --secondary-foreground: 0 15% 15%;
+
+    /* Muted - Soft cream */
+    --muted: 40 30% 92%;
+    --muted-foreground: 0 10% 40%;
+
+    /* Accent - Rich Gold */
+    --accent: 43 74% 49%;
+    --accent-foreground: 0 15% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 350 60% 28%;
+
+    --radius: 0.5rem;
+
+    /* Custom colors */
+    --burgundy: 350 60% 28%;
+    --burgundy-light: 350 50% 40%;
+    --burgundy-dark: 350 70% 20%;
+    --gold: 43 74% 49%;
+    --gold-light: 43 80% 65%;
+    --gold-dark: 43 70% 40%;
+    --cream: 40 33% 96%;
+    --cream-dark: 40 30% 90%;
+
+    --sidebar-background: 40 33% 96%;
+    --sidebar-foreground: 0 15% 15%;
+    --sidebar-primary: 350 60% 28%;
+    --sidebar-primary-foreground: 40 33% 96%;
+    --sidebar-accent: 43 74% 49%;
+    --sidebar-accent-foreground: 0 15% 15%;
+    --sidebar-border: 40 20% 85%;
+    --sidebar-ring: 350 60% 28%;
+  }
+
+  .dark {
+    /* Dark mode - Deep burgundy background */
+    --background: 350 40% 8%;
+    --foreground: 40 33% 96%;
+
+    --card: 350 35% 12%;
+    --card-foreground: 40 33% 96%;
+
+    --popover: 350 35% 12%;
+    --popover-foreground: 40 33% 96%;
+
+    --primary: 43 74% 49%;
+    --primary-foreground: 350 40% 8%;
+
+    --secondary: 350 50% 25%;
+    --secondary-foreground: 40 33% 96%;
+
+    --muted: 350 30% 18%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 43 74% 49%;
+    --accent-foreground: 350 40% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 350 30% 20%;
+    --input: 350 30% 20%;
+    --ring: 43 74% 49%;
+
+    --sidebar-background: 350 40% 8%;
+    --sidebar-foreground: 40 33% 96%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 350 40% 8%;
+    --sidebar-accent: 350 50% 25%;
+    --sidebar-accent-foreground: 40 33% 96%;
+    --sidebar-border: 350 30% 20%;
+    --sidebar-ring: 43 74% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 50%, hsl(var(--gold)) 100%);
+  }
+
+  .burgundy-gradient {
+    background: linear-gradient(135deg, hsl(var(--burgundy-dark)) 0%, hsl(var(--burgundy)) 50%, hsl(var(--burgundy-light)) 100%);
+  }
+
+  .elegant-shadow {
+    box-shadow: 0 10px 40px -10px hsl(var(--burgundy) / 0.2);
+  }
+
+  .gold-border {
+    border: 1px solid hsl(var(--gold) / 0.3);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -15px hsl(var(--burgundy) / 0.25);
+  }
+
+  .story-link {
+    @apply relative inline-block;
+  }
+
+  .story-link::after {
+    content: '';
+    @apply absolute w-full scale-x-0 h-0.5 bottom-0 left-0 origin-bottom-right transition-transform duration-300;
+    background: hsl(var(--gold));
+  }
+
+  .story-link:hover::after {
+    @apply scale-x-100 origin-bottom-left;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
